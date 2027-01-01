@@ -78,10 +78,12 @@ class TestMCPServer:
                     assert "session_id" in tool.inputSchema["properties"]
                     assert "required" in tool.inputSchema
                     assert "session_id" in tool.inputSchema["required"]
-                elif tool.name in ["list_sessions", "get_current_session"]:
+                elif (
+                    tool.name in ["list_sessions", "get_current_session"]
+                    and tool.inputSchema
+                ):
                     # These tools don't require input
-                    if tool.inputSchema:
-                        assert tool.inputSchema.get("required", []) == []
+                    assert tool.inputSchema.get("required", []) == []
 
     @skip_if_no_mcp
     @pytest.mark.anyio
